@@ -91,6 +91,7 @@ export default function SignupScreen() {
                   <InputField
                     ref={nameRef as unknown as ComponentProps<typeof InputField>['ref']}
                     accessibilityLabel="Full name"
+                      aria-label="Full name"
                     autoComplete="name"
                     autoCapitalize="words"
                     autoCorrect={false}
@@ -115,6 +116,7 @@ export default function SignupScreen() {
                   <InputField
                     ref={emailRef as unknown as ComponentProps<typeof InputField>['ref']}
                     accessibilityLabel="Email"
+                      aria-label="Email"
                     autoComplete="email"
                     autoCapitalize="none"
                     autoCorrect={false}
@@ -141,6 +143,7 @@ export default function SignupScreen() {
                   <InputField
                     ref={passwordRef as unknown as ComponentProps<typeof InputField>['ref']}
                     accessibilityLabel="Password"
+                      aria-label="Password"
                     autoComplete="new-password"
                     autoCapitalize="none"
                     autoCorrect={false}

@@ -52,7 +52,7 @@ export default function LoginScreen() {
       return;
     }
 
-    startDemoSession({ email: result.email });
+    startDemoSession({ email: result.email, fullName: null });
     router.replace('/onboarding/role');
   }
 
@@ -149,6 +149,7 @@ export default function LoginScreen() {
                       returnKeyType="next"
                       onSubmitEditing={() => passwordRef.current?.focus()}
                       accessibilityLabel="Email"
+                      aria-label="Email"
                       accessibilityHint={errors.email}
                       className="text-base"
                     />
@@ -191,6 +192,7 @@ export default function LoginScreen() {
                       returnKeyType="done"
                       onSubmitEditing={submit}
                       accessibilityLabel="Password"
+                      aria-label="Password"
                       accessibilityHint={errors.password}
                       className="text-base"
                     />

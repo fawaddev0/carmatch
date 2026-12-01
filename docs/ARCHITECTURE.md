@@ -26,3 +26,10 @@ carmatch/
 ├── eas.json
 ├── package.json
 └── tsconfig.json
+
+## Demo authentication
+
+Authentication and onboarding use the in-memory session in `src/features/auth/`.
+A restart or reload clears the demo identity and profile. Passwords are validated
+locally and are never stored in that session. Protected routes are a navigation
+aid only; real authentication and authorization require a backend.

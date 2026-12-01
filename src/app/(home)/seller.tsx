@@ -30,6 +30,7 @@ export default function SellerHomeScreen() {
               <InputIcon as={SearchIcon} className="h-5 w-5 text-muted-foreground" />
               <InputField
                 accessibilityLabel="Search buyer requests"
+                aria-label="Search buyer requests"
                 autoCapitalize="none"
                 autoCorrect={false}
                 onChangeText={setQuery}

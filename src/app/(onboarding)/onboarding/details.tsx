@@ -119,6 +119,7 @@ export default function ContactDetailsScreen() {
                     onChangeText={updatePhone}
                     onBlur={() => validateOnBlur('phone')}
                     accessibilityLabel="Phone number"
+                      aria-label="Phone number"
                     placeholder="+92 300 1234567"
                     keyboardType="phone-pad"
                     textContentType="telephoneNumber"
@@ -147,6 +148,7 @@ export default function ContactDetailsScreen() {
                     onChangeText={updateAddress}
                     onBlur={() => validateOnBlur('address')}
                     accessibilityLabel="Address"
+                      aria-label="Address"
                     placeholder="Street, city, country"
                     autoComplete="street-address"
                     multiline
