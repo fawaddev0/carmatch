@@ -1,5 +1,5 @@
 export type UserRole = 'buyer' | 'seller';
-export type DemoIdentity = { email: string; fullName?: string };
+export type DemoIdentity = { email: string; fullName: string | null };
 export type ContactDetails = { phone: string; address: string };
 export type DemoSession = { identity: DemoIdentity | null; role: UserRole | null; contactDraft: ContactDetails; onboardingComplete: boolean };
 export const initialSession: DemoSession = { identity: null, role: null, contactDraft: { phone: '', address: '' }, onboardingComplete: false };
