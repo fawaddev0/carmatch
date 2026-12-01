@@ -44,3 +44,8 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Project docs
 - Before creating or moving files, read `docs/ARCHITECTURE.md`.
 - Before writing or reviewing code, read `docs/CONVENTIONS.md`.
+
+## Planning
+- For any non-trivial feature, write a plan before coding.
+- Save plans in `plans/<feature>/`. Use kebab-case for `<feature>`.
+- Get my approval on the plan before implementing.
