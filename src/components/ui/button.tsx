@@ -15,7 +15,7 @@ export function Button({ children, variant = 'primary', size = 'md', loading = f
     {loading ? <ActivityIndicator color={foreground} /> : <Text variant={size === 'sm' ? 'buttonSm' : 'buttonMd'} style={{ color: foreground, textAlign: 'center' }}>{children}</Text>}
   </Pressable>;
 }
-export function IconButton({ children, style, accessibilityLabel, size = 32, variant = 'neutral', ...props }: Omit<PressableProps, 'children'> & { children: ReactNode; accessibilityLabel: string; size?: 32 | 40 | 48; variant?: 'neutral' | 'primary' }) {
+export function IconButton({ children, style, accessibilityLabel, size = 32, variant = 'neutral', ...props }: Omit<PressableProps, 'children'> & { children: ReactNode; accessibilityLabel: string; size?: 24 | 32 | 40 | 48; variant?: 'neutral' | 'primary' }) {
   const [focused, setFocused] = useState(false);
   return <Pressable {...props} accessibilityLabel={accessibilityLabel} accessibilityRole="button" onFocus={e => { setFocused(true); props.onFocus?.(e); }} onBlur={e => { setFocused(false); props.onBlur?.(e); }} style={state => [{ width: metrics.touchTarget, height: metrics.touchTarget, alignItems: 'center', justifyContent: 'center' }, focused && { outlineWidth: 2, outlineColor: colors.ink, outlineOffset: 2, borderRadius: radii.full }, typeof style === 'function' ? style(state) : style]}>{state => <View style={{ width: size, height: size, borderRadius: radii.full, backgroundColor: variant === 'primary' ? state.pressed ? colors.primaryActive : colors.primary : colors.surfaceStrong, alignItems: 'center', justifyContent: 'center' }}>{children}</View>}</Pressable>;
 }

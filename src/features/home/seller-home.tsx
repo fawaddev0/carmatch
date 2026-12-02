@@ -37,14 +37,14 @@ function BrandGrid() {
   return <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityLabel="Car brands">
     <View style={{ flexDirection: 'row', gap: spacing.base }}>
       {brandColumns.map(column => <Stack key={column[0]} space="md">
-        {column.map(brand => <Stack key={brand} space="xs" style={{ width: 80, alignItems: 'center' }}>
-          <View accessible={false} style={{ width: 72, height: 72, backgroundColor: colors.surfaceSoft, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center' }}>
-            {brandIcons[brand] ? <Image source={brandIcons[brand]} style={{ width: 48, height: 48 }} contentFit="contain" accessible={false} /> : <Svg width={32} height={32} viewBox="0 0 32 32" fill="none" stroke={colors.ink} strokeWidth={1.5} aria-hidden>
+        {column.map(brand => <Stack key={brand} space="xs" style={{ width: 64, alignItems: 'center' }}>
+          <View accessible={false} style={{ width: 48, height: 48, backgroundColor: colors.surfaceSoft, borderRadius: radii.md, alignItems: 'center', justifyContent: 'center' }}>
+            {brandIcons[brand] ? <Image source={brandIcons[brand]} style={{ width: 32, height: 32 }} contentFit="contain" accessible={false} /> : <Svg width={32} height={32} viewBox="0 0 32 32" fill="none" stroke={colors.ink} strokeWidth={1.5} aria-hidden>
               <Path d="M5 20h22l-2-7-3-4H10l-3 4-2 7Zm2 0v3m18-3v3M8 15h16" strokeLinecap="round" strokeLinejoin="round" />
               <Circle cx={10} cy={20} r={2} fill={colors.surfaceCard} /><Circle cx={22} cy={20} r={2} fill={colors.surfaceCard} />
             </Svg>}
           </View>
-          <Text numberOfLines={1} style={{ color: colors.ink, textAlign: 'center' }}>{brand}</Text>
+          <Text variant="captionSm" numberOfLines={1} style={{ color: colors.ink, textAlign: 'center' }}>{brand}</Text>
         </Stack>)}
       </Stack>)}
     </View>
@@ -57,7 +57,7 @@ export default function SellerHomeScreen() {
   const name = session.identity?.fullName?.trim() || 'seller';
   return <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.canvas }}>
     <ScrollView keyboardShouldPersistTaps="handled">
-      <View style={{ width: '100%', paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xxl }}>
+      <View style={{ width: '100%', paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xxl }}>
         <Stack space="lg" style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.base }}>
             <View style={{ flex: 1 }}><Text variant="bodySm">Welcome</Text><Heading variant="displayXl">{name}</Heading></View>

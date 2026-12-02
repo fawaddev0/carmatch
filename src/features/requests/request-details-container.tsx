@@ -1,9 +1,15 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useDemoSession } from '@/features/auth/session';
+import { sellerInventoryKey, useInventory } from '@/features/inventory/inventory-context';
 import { mockAccounts } from '@/features/auth/mock-accounts';
 import { requestById } from './mock-data';
 import { RequestDetailsScreen } from './request-details-screen';
 
 export default function RequestDetailsContainer() {
+  const { session } = useDemoSession();
+  const { cars } = useInventory();
+  const sellerId = sellerInventoryKey(session.identity);
+  const inventory = cars.filter(car => sellerId && car.sellerId === sellerId);
   const { id } = useLocalSearchParams<{ id?: string | string[] }>();
   const request = typeof id === 'string' ? requestById(id) : undefined;
   const items = request ? [
@@ -13,5 +19,5 @@ export default function RequestDetailsContainer() {
     { label: 'Color', value: request.color },
   ] : undefined;
   const buyer = request ? mockAccounts.find(account => account.role === 'buyer' && account.identity.id === request.buyer_id) : undefined;
-  return <RequestDetailsScreen buyer={buyer ? { name: buyer.identity.fullName ?? 'Buyer', address: buyer.details.address } : undefined} budget={request ? `PKR ${request.budget.toLocaleString('en-PK')}` : undefined} title={request ? `${request.make} ${request.model} ${request.variant}` : undefined} items={items} onBack={() => router.canGoBack() ? router.back() : router.replace('/home')} onSendOffer={() => {}} />;
+  return <RequestDetailsScreen buyer={buyer ? { name: buyer.identity.fullName ?? 'Buyer', address: buyer.details.address } : undefined} budget={request ? `PKR ${request.budget.toLocaleString('en-PK')}` : undefined} title={request ? `${request.make} ${request.model} ${request.variant}` : undefined} items={items} onBack={() => router.canGoBack() ? router.back() : router.replace('/home')} cars={inventory} />;
 }

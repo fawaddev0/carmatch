@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SessionProvider, useDemoSession } from '@/features/auth/session';
+import { InventoryProvider } from '@/features/inventory/inventory-context';
 import { theme } from '@/constants/theme';
 
 function Routes() {
@@ -11,11 +12,11 @@ function Routes() {
     <Stack.Protected guard={__DEV__}><Stack.Screen name="(dev)/design-system" /></Stack.Protected>
     <Stack.Protected guard={!session.identity}><Stack.Screen name="(auth)/login" /><Stack.Screen name="(auth)/signup" /></Stack.Protected>
     <Stack.Protected guard={!!session.identity && !session.onboardingComplete}><Stack.Screen name="(onboarding)/onboarding/role" /><Stack.Protected guard={!!session.role}><Stack.Screen name="(onboarding)/onboarding/details" /></Stack.Protected></Stack.Protected>
-    <Stack.Protected guard={!!session.identity && session.onboardingComplete && !!session.role}><Stack.Screen name="(home)" /><Stack.Protected guard={session.role === 'seller'}><Stack.Screen name="request-details/[id]" /></Stack.Protected></Stack.Protected>
+    <Stack.Protected guard={!!session.identity && session.onboardingComplete && !!session.role}><Stack.Screen name="(home)" /><Stack.Protected guard={session.role === 'seller'}><Stack.Screen name="request-details/[id]" /><Stack.Screen name="add-inventory" /></Stack.Protected></Stack.Protected>
   </Stack>;
 }
 export default function RootLayout() {
   const [loaded, error] = useFonts([{ fontFamily: 'Figtree', fontDefinitions: [{ path: require('../../assets/fonts/Figtree-Variable.ttf'), weight: '300 900' }] }]);
   if (!loaded && !error) return null;
-  return <SessionProvider><StatusBar style="dark" /><Routes /></SessionProvider>;
+  return <SessionProvider><InventoryProvider><StatusBar style="dark" /><Routes /></InventoryProvider></SessionProvider>;
 }

@@ -24,3 +24,5 @@ Keep feature behavior in its feature module and reusable UI in `components/ui`. 
 Screens that can be accessed from bottom nav should never have a header
 
 Seller request details use the protected root-stack route `request-details/[id]`, outside the tab navigator. The requests, offers, and inventory features separate containers (session, selection, and navigation) from props-only screen presentations. Their data currently comes from local fixtures; offers and inventory are scoped to the signed-in seller. Buyer Offers and Inventory retain their placeholders.
+
+Inventory fixtures and newly added cars are held in an in-memory provider for the current app session and filtered by seller identity. The protected `add-inventory` root route uses Expo ImagePicker for local photo selection; data is not persisted across app restarts. Request details reads the same seller inventory for its display-only offer confirmation.

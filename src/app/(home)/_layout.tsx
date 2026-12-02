@@ -1,8 +1,9 @@
 import { Tabs } from 'expo-router';
-import { Path, Circle } from 'react-native-svg';
-import Svg from 'react-native-svg';
+import { Platform } from 'react-native';
+import Svg, { Path, Circle } from 'react-native-svg';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { theme } from '@/constants/theme';
-const { colors, spacing, typography } = theme;
+const { colors, elevation, radii, spacing, typography } = theme;
 
 type TabIconName = 'home' | 'offers' | 'inventory' | 'account';
 
@@ -16,12 +17,13 @@ function TabIcon({ name, color }: { name: TabIconName; color: string }) {
 }
 
 export default function HomeLayout() {
+  const insets = useSafeAreaInsets();
   return <Tabs screenOptions={{
     headerShown: false,
     tabBarActiveTintColor: colors.primary,
     tabBarInactiveTintColor: colors.muted,
     tabBarLabelStyle: { ...typography.captionSm, fontFamily: 'Figtree' },
-    tabBarStyle: { backgroundColor: colors.canvas, borderTopColor: colors.hairline, borderTopWidth: 1, paddingTop: spacing.sm },
+    tabBarStyle: { ...elevation, ...Platform.select({ web: { boxShadow: '0 -4px 12px rgba(0,0,0,0.24)' }, default: { shadowOffset: { width: 0, height: -4 }, shadowOpacity: 0.24, shadowRadius: 12, elevation: 12 } }), backgroundColor: colors.canvas, borderTopWidth: 0, borderTopLeftRadius: radii.lg, borderTopRightRadius: radii.lg, paddingTop: spacing.sm, paddingBottom: insets.bottom + spacing.base, height: 48 + spacing.sm + spacing.base + insets.bottom },
     tabBarItemStyle: { minHeight: 48 },
   }}>
     <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: ({ focused }) => <TabIcon name="home" color={focused ? colors.primary : colors.muted} /> }} />
