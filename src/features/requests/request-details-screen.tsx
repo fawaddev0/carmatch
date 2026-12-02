@@ -48,7 +48,7 @@ export function RequestDetailsScreen({ title, items, budget, buyer, onBack, cars
     timer.current = setTimeout(() => { setLoading(false); setOfferOpen(false); setSelectedId(undefined); setQuery(''); timer.current = null; }, 3000);
   }
   return <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: colors.canvas }}>
-    <View style={{ borderBottomWidth: 1, borderBottomColor: colors.hairlineSoft, backgroundColor: colors.canvas }}><View style={{ width: '100%', maxWidth: 488, alignSelf: 'center', paddingHorizontal: spacing.lg, paddingTop: spacing.base, paddingBottom: spacing.base, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}><IconButton accessibilityLabel="Back" onPress={onBack}><Icon name="arrowLeft" /></IconButton><Heading variant="displaySm" style={{ flexShrink: 1 }}>Request details</Heading></View></View>
+    <View style={{ borderBottomWidth: 1, borderBottomColor: colors.hairlineSoft, backgroundColor: colors.canvas }}><View style={{ width: '100%', maxWidth: 488, alignSelf: 'center', paddingHorizontal: spacing.lg, paddingTop: spacing.base, paddingBottom: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}><IconButton accessibilityLabel="Back" onPress={onBack}><Icon name="arrowLeft" /></IconButton><Heading variant="displaySm" style={{ flexShrink: 1 }}>Request details</Heading></View></View>
     <ScrollView style={{ flex: 1 }} contentContainerStyle={{ width: '100%', maxWidth: 488, alignSelf: 'center', padding: spacing.lg, paddingTop: spacing.lg + spacing.base, gap: spacing.lg }}>
       {title && items ? <>
         <Heading variant="displayXl">{title}</Heading>

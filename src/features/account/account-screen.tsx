@@ -4,7 +4,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { IconButton } from '@/components/ui/button';
+import { Button, IconButton } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
 import { Heading, Text } from '@/components/ui/text';
@@ -27,7 +27,7 @@ function AccountInput({ label, value, onChangeText, email }: { label: string; va
 }
 
 export default function AccountScreen() {
-  const { session } = useDemoSession();
+  const { session, resetDemoSession } = useDemoSession();
   const [initial] = useState(() => ({ name: session.identity?.fullName ?? '', email: session.identity?.email ?? '', province: session.contactDraft.province ?? '', city: session.contactDraft.otherCity || session.contactDraft.city || '', address: session.contactDraft.address }));
   const [values, setValues] = useState(initial);
   const [avatar, setAvatar] = useState<string>();
@@ -56,6 +56,7 @@ export default function AccountScreen() {
         </View></View>
         {photoError ? <Text accessibilityRole="alert" style={{ color: colors.primaryErrorText }}>{photoError}</Text> : null}
         {fields.map(({ key, label }) => <AccountInput key={key} label={label} value={values[key]} onChangeText={value => { setValues(current => ({ ...current, [key]: value })); setPillVisible(true); }} email={key === 'email'} />)}
+        <Button variant="secondary" onPress={resetDemoSession}>Log out</Button>
       </ScrollView>
       <Animated.View pointerEvents={pillVisible && changed ? 'auto' : 'none'} accessibilityElementsHidden={!pillVisible || !changed} importantForAccessibility={pillVisible && changed ? 'auto' : 'no-hide-descendants'} style={{ opacity: pillAnimation, transform: [{ translateY: pillAnimation.interpolate({ inputRange: [0, 1], outputRange: [32, 0] }) }], position: 'absolute', bottom: spacing.base, alignSelf: 'center', flexDirection: 'row', gap: spacing.xs, padding: spacing.xs, borderRadius: radii.full, backgroundColor: colors.canvas, boxShadow: '0px 0px 12px rgba(0, 0, 0, 0.12)' }}><IconButton size={40} accessibilityLabel="Close changes" onPress={() => setPillVisible(false)}><Icon name="close" /></IconButton><IconButton size={40} variant="primary" accessibilityLabel="Save changes" onPress={() => {}}><Icon name="check" color={colors.onPrimary} /></IconButton></Animated.View>
     </KeyboardAvoidingView>
