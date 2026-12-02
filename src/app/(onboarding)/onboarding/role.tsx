@@ -1,14 +1,11 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box } from '@/components/ui/box';
-import { HStack } from '@/components/ui/hstack';
-import { Button, ButtonText } from '@/components/ui/button';
-import { Heading } from '@/components/ui/heading';
-import { Radio, RadioGroup, RadioIndicator, RadioLabel } from '@/components/ui/radio';
-import { Text } from '@/components/ui/text';
-import { VStack } from '@/components/ui/vstack';
+import { Button } from '@/components/ui/bmw/button';
+import { StepIndicator } from '@/components/ui/bmw/feedback';
+import { Stack } from '@/components/ui/bmw/layout';
+import { RadioGroup } from '@/components/ui/bmw/radio';
+import { FormScreen } from '@/components/ui/bmw/screen';
+import { Heading, Text } from '@/components/ui/bmw/text';
 import { useDemoSession } from '@/features/auth/session';
 import type { UserRole } from '@/features/auth/session-state';
 
@@ -33,61 +30,10 @@ export default function RoleOnboardingScreen() {
     router.push('/onboarding/details');
   };
 
-  return (
-    <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView
-          className="flex-1"
-          contentContainerClassName="flex-grow justify-center px-4 py-8 web:mx-auto web:w-full web:max-w-[440px]"
-          keyboardShouldPersistTaps="handled"
-        >
-          <VStack space="xl">
-            <VStack space="sm">
-              <HStack space="sm" accessibilityLabel="Setup progress: step 1 of 2" aria-label="Setup progress: step 1 of 2" role="progressbar" aria-valuemin={1} aria-valuemax={2} aria-valuenow={1} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: 2, now: 1 }}>
-                <Box className="h-2 flex-1 rounded-full bg-primary" />
-                <Box className="h-2 flex-1 rounded-full bg-input" />
-              </HStack>
-              <Heading size="2xl" className="text-foreground">How will you use CarMatch?</Heading>
-            </VStack>
-
-            <RadioGroup
-              value={selectedRole ?? ''}
-              onChange={chooseRole}
-              accessibilityLabel="Choose how you will use CarMatch"
-              className="gap-3"
-            >
-              <Radio
-                value="buyer"
-                className={`items-start rounded-lg p-4 ${selectedRole === 'buyer' ? 'bg-accent' : 'bg-white'}`}
-              >
-                <RadioIndicator className="mt-1 border-0 bg-input shadow-none data-[checked=true]:bg-primary web:focus-visible:ring-2 web:focus-visible:ring-primary" />
-                <VStack className="flex-1" space="xs">
-                  <RadioLabel size="md" className="font-semibold text-foreground">Buyer</RadioLabel>
-                </VStack>
-              </Radio>
-              <Radio
-                value="seller"
-                className={`items-start rounded-lg p-4 ${selectedRole === 'seller' ? 'bg-accent' : 'bg-white'}`}
-              >
-                <RadioIndicator className="mt-1 border-0 bg-input shadow-none data-[checked=true]:bg-primary web:focus-visible:ring-2 web:focus-visible:ring-primary" />
-                <VStack className="flex-1" space="xs">
-                  <RadioLabel size="md" className="font-semibold text-foreground">Seller</RadioLabel>
-                </VStack>
-              </Radio>
-            </RadioGroup>
-
-            {showError ? (
-              <Text accessibilityRole="alert" accessibilityLiveRegion="polite" className="text-sm text-destructive">
-                Choose a role to continue.
-              </Text>
-            ) : null}
-
-            <Button size="lg" className="min-h-12 w-full" onPress={continueOnboarding} accessibilityLabel="Continue to contact details">
-              <ButtonText>Continue</ButtonText>
-            </Button>
-          </VStack>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
+  return <FormScreen><Stack space="xl" style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
+    <Stack space="sm"><StepIndicator step={1} total={2} /><Heading>How will you use CarMatch?</Heading></Stack>
+    <RadioGroup value={selectedRole ?? ''} onChange={chooseRole} label="Choose how you will use CarMatch" options={[{ label: 'Buyer', value: 'buyer' }, { label: 'Seller', value: 'seller' }]} />
+    {showError ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite">Choose a role to continue.</Text> : null}
+    <Button accessibilityLabel="Continue to contact details" onPress={continueOnboarding}>Continue</Button>
+  </Stack></FormScreen>;
 }

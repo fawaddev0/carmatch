@@ -1,72 +1,15 @@
 import { useState } from 'react';
-import { useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Box } from '@/components/ui/box';
-import { Heading } from '@/components/ui/heading';
-import { CloseIcon } from '@/components/ui/icon';
-import { Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
-import { VStack } from '@/components/ui/vstack';
-import { theme } from '@/constants/theme';
-
+import { IconButton } from '@/components/ui/bmw/button';
+import { Icon } from '@/components/ui/bmw/icon';
+import { Input } from '@/components/ui/bmw/input';
+import { Stack } from '@/components/ui/bmw/layout';
+import { Heading, Text } from '@/components/ui/bmw/text';
+import { colors, spacing } from '@/constants/design-tokens';
 export default function SellerHomeScreen() {
   const [query, setQuery] = useState('');
-  const { width } = useWindowDimensions();
-  const horizontalPadding = width < 360 ? 16 : 24;
-
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
-      <Box className="flex-1 w-full max-w-[440px] self-center" style={{ paddingHorizontal: horizontalPadding }}>
-        <VStack className="flex-1 pt-6" space="xl">
-          <VStack space="sm">
-            <Input className="min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none">
-              <VStack className="flex-1 py-2">
-                <Text className="text-sm text-muted-foreground">Search</Text>
-              <InputField
-                accessibilityLabel="Search buyer requests"
-                aria-label="Search buyer requests"
-                autoCapitalize="none"
-                autoCorrect={false}
-                onChangeText={setQuery}
-                returnKeyType="search"
-                style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
-                value={query}
-                className="h-auto min-h-0 py-0"
-              />
-              </VStack>
-              {query.length > 0 ? (
-                <InputSlot
-                  accessibilityLabel="Clear search"
-                  accessibilityRole="button"
-                  className="min-h-12 min-w-12"
-                  hitSlop={8}
-                  onPress={() => setQuery('')}
-                >
-                  <InputIcon as={CloseIcon} className="h-5 w-5 text-muted-foreground" />
-                </InputSlot>
-              ) : null}
-            </Input>
-          </VStack>
-
-          <VStack space="sm">
-            <Heading
-              accessibilityRole="header"
-              className="text-foreground"
-              size="2xl"
-              style={{ fontFamily: theme.font.semibold }}
-            >
-              Welcome seller
-            </Heading>
-            <Text
-              className="text-muted-foreground"
-              size="md"
-              style={{ fontFamily: theme.font.regular }}
-            >
-              Buyer requests will appear here when available.
-            </Text>
-          </VStack>
-        </VStack>
-      </Box>
-    </SafeAreaView>
-  );
+  return <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas }}><Stack space="xl" style={{ width: '100%', maxWidth: 440, alignSelf: 'center', paddingHorizontal: spacing.lg, paddingTop: spacing.lg }}>
+    <Input accessibilityLabel="Search buyer requests" autoCapitalize="none" autoCorrect={false} onChangeText={setQuery} returnKeyType="search" value={query} leading={<Icon name="search" />} trailing={query.length ? <IconButton accessibilityLabel="Clear search" onPress={() => setQuery('')}><Icon name="close" /></IconButton> : null} />
+    <Stack space="sm"><Heading>Welcome seller</Heading><Text>Buyer requests will appear here when available.</Text></Stack>
+  </Stack></SafeAreaView>;
 }

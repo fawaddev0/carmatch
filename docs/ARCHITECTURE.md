@@ -36,3 +36,7 @@ aid only; real authentication and authorization require a backend.
 
 Contact profiles include a Pakistan country code, province, city, and free-text
 address. Province and city options are local and do not verify an address.
+
+## Design system
+
+Reusable BMW-guide controls live in `src/components/ui/bmw/`; design tokens and typography live in `src/constants/`. The development-only `/design-system` route previews the controls. See `docs/DESIGN-SYSTEM.md` for component usage, font status, and guide interpretation.

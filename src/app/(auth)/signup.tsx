@@ -1,15 +1,13 @@
-import { useMemo, useRef, useState, type ComponentProps } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, type TextInputInstance } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Link, router } from 'expo-router';
-import { Button, ButtonText } from '@/components/ui/button';
-import { FormControl, FormControlError, FormControlErrorText, FormControlHelper, FormControlHelperText, FormControlLabel, FormControlLabelText } from '@/components/ui/form-control';
-import { EyeIcon, EyeOffIcon, Icon } from '@/components/ui/icon';
-import { Heading } from '@/components/ui/heading';
-import { Input, InputField, InputSlot } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
-import { VStack } from '@/components/ui/vstack';
-import { theme } from '@/constants/theme';
+import { useMemo, useRef, useState } from 'react';
+import { type TextInputInstance } from 'react-native';
+import { router } from 'expo-router';
+import { Button, IconButton, TextLink } from '@/components/ui/bmw/button';
+import { Icon } from '@/components/ui/bmw/icon';
+import { FormField, Input } from '@/components/ui/bmw/input';
+import { Stack } from '@/components/ui/bmw/layout';
+import { FormScreen } from '@/components/ui/bmw/screen';
+import { Heading, Text } from '@/components/ui/bmw/text';
+import { colors } from '@/constants/design-tokens';
 import { useDemoSession } from '@/features/auth/session';
 import { validateSignup, type SignupErrors, type SignupValues } from '@/features/auth/signup-validation';
 
@@ -63,155 +61,13 @@ export default function SignupScreen() {
     requestAnimationFrame(() => passwordRef.current?.focus());
   }
 
-  return (
-    <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: theme.background }}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={{ flex: 1 }}
-      >
-        <ScrollView
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
-        >
-          <VStack className="mx-auto w-full max-w-[440px] px-4 py-8 sm:px-6" space="xl">
-            <VStack space="xs">
-              <Text style={{ color: theme.primary, fontFamily: theme.font.semibold, fontSize: 16 }}>CarMatch</Text>
-              <Heading size="2xl" style={{ fontFamily: theme.font.semibold, color: theme.text }}>Create your account</Heading>
-            </VStack>
-
-            <VStack space="lg">
-              <FormControl isInvalid={Boolean(errors.fullName)}>
-                <Input className="min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.fullName)}>
-                  <VStack className="flex-1 py-2">
-                    <FormControlLabel>
-                      <FormControlLabelText className="text-sm font-normal text-muted-foreground">Full name</FormControlLabelText>
-                    </FormControlLabel>
-                  <InputField
-                    ref={nameRef as unknown as ComponentProps<typeof InputField>['ref']}
-                    accessibilityLabel="Full name"
-                    aria-label="Full name"
-                    autoComplete="name"
-                    autoCapitalize="words"
-                    autoCorrect={false}
-                    placeholder="e.g. Alex Morgan"
-                    placeholderTextColor={theme.muted}
-                    returnKeyType="next"
-                    value={values.fullName}
-                    onChangeText={value => updateValue('fullName', value)}
-                    onBlur={() => setTouched(current => ({ ...current, fullName: true }))}
-                    onSubmitEditing={() => emailRef.current?.focus()}
-                    className="h-auto min-h-0 py-0"
-                    style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
-                  />
-                  </VStack>
-                </Input>
-                {errors.fullName ? <SignupError message={errors.fullName} /> : null}
-              </FormControl>
-
-              <FormControl isInvalid={Boolean(errors.email)}>
-                <Input className="min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.email)}>
-                  <VStack className="flex-1 py-2">
-                    <FormControlLabel>
-                      <FormControlLabelText className="text-sm font-normal text-muted-foreground">Email</FormControlLabelText>
-                    </FormControlLabel>
-                  <InputField
-                    ref={emailRef as unknown as ComponentProps<typeof InputField>['ref']}
-                    accessibilityLabel="Email"
-                    aria-label="Email"
-                    autoComplete="email"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    keyboardType="email-address"
-                    placeholder="you@example.com"
-                    placeholderTextColor={theme.muted}
-                    returnKeyType="next"
-                    textContentType="emailAddress"
-                    value={values.email}
-                    onChangeText={value => updateValue('email', value)}
-                    onBlur={() => setTouched(current => ({ ...current, email: true }))}
-                    onSubmitEditing={() => passwordRef.current?.focus()}
-                    className="h-auto min-h-0 py-0"
-                    style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
-                  />
-                  </VStack>
-                </Input>
-                {errors.email ? <SignupError message={errors.email} /> : null}
-              </FormControl>
-
-              <FormControl isInvalid={Boolean(errors.password)}>
-                <Input className="min-h-[72px] rounded-md border-0 bg-input pl-3 pr-1 shadow-none data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.password)}>
-                  <VStack className="flex-1 py-2">
-                    <FormControlLabel>
-                      <FormControlLabelText className="text-sm font-normal text-muted-foreground">Password</FormControlLabelText>
-                    </FormControlLabel>
-                  <InputField
-                    ref={passwordRef as unknown as ComponentProps<typeof InputField>['ref']}
-                    accessibilityLabel="Password"
-                    aria-label="Password"
-                    autoComplete="new-password"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    placeholder="Create a password"
-                    placeholderTextColor={theme.muted}
-                    returnKeyType="done"
-                    secureTextEntry={!showPassword}
-                    textContentType="newPassword"
-                    value={values.password}
-                    onChangeText={value => updateValue('password', value)}
-                    onBlur={() => setTouched(current => ({ ...current, password: true }))}
-                    onSubmitEditing={submit}
-                    className="h-auto min-h-0 py-0"
-                    style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
-                  />
-                  </VStack>
-                  <InputSlot
-                    accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-                    accessibilityRole="button"
-                    accessibilityState={{ expanded: showPassword }}
-                    className="h-12 w-12 rounded-md data-[focus-visible=true]:web:ring-2 data-[focus-visible=true]:web:ring-ring/50"
-                    onPress={togglePasswordVisibility}
-                  >
-                    <Icon as={showPassword ? EyeOffIcon : EyeIcon} className="text-muted-foreground" />
-                  </InputSlot>
-                </Input>
-                <FormControlHelper>
-                  <FormControlHelperText style={{ color: theme.muted, fontFamily: theme.font.regular, fontSize: 14 }}>
-                    Use 8 to 128 characters. Any mix of characters is okay.
-                  </FormControlHelperText>
-                </FormControlHelper>
-                {errors.password ? <SignupError message={errors.password} /> : null}
-              </FormControl>
-
-              <Button
-                accessibilityRole="button"
-                className="min-h-12 rounded-md bg-primary px-4 shadow-none data-[focus-visible=true]:web:ring-2 data-[focus-visible=true]:web:ring-ring/50"
-                onPress={submit}
-              >
-                <ButtonText className="text-base" style={{ fontFamily: theme.font.semibold }}>Create account</ButtonText>
-              </Button>
-            </VStack>
-
-            <VStack space="md">
-              <Text style={{ color: theme.muted, fontFamily: theme.font.regular, fontSize: 16, textAlign: 'center' }}>
-                Already have an account?{' '}
-                <Link href="/login" accessibilityRole="link" style={{ color: theme.primary, fontFamily: theme.font.semibold }}>
-                  Log in
-                </Link>
-              </Text>
-            </VStack>
-          </VStack>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
-}
-
-function SignupError({ message }: { message: string }) {
-  return (
-    <FormControlError>
-      <FormControlErrorText accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: theme.error, fontFamily: theme.font.medium, fontSize: 14 }}>
-        {message}
-      </FormControlErrorText>
-    </FormControlError>
-  );
+  return <FormScreen><Stack space="xl" style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
+    <Stack space="xs"><Text style={{ color: colors.onDark }}>CarMatch</Text><Heading>Create your account</Heading></Stack>
+    <Stack space="lg">
+      <FormField label="Full name" error={errors.fullName}><Input ref={nameRef} accessibilityLabel="Full name" autoComplete="name" autoCapitalize="words" autoCorrect={false} placeholder="e.g. Alex Morgan" returnKeyType="next" value={values.fullName} onChangeText={value => updateValue('fullName', value)} onBlur={() => setTouched(current => ({ ...current, fullName: true }))} onSubmitEditing={() => emailRef.current?.focus()} invalid={Boolean(errors.fullName)} accessibilityHint={errors.fullName} /></FormField>
+      <FormField label="Email" error={errors.email}><Input ref={emailRef} accessibilityLabel="Email" autoComplete="email" autoCapitalize="none" autoCorrect={false} keyboardType="email-address" placeholder="you@example.com" returnKeyType="next" textContentType="emailAddress" value={values.email} onChangeText={value => updateValue('email', value)} onBlur={() => setTouched(current => ({ ...current, email: true }))} onSubmitEditing={() => passwordRef.current?.focus()} invalid={Boolean(errors.email)} accessibilityHint={errors.email} /></FormField>
+      <FormField label="Password" error={errors.password}><Input ref={passwordRef} accessibilityLabel="Password" autoComplete="new-password" autoCapitalize="none" autoCorrect={false} placeholder="Create a password" returnKeyType="done" secureTextEntry={!showPassword} textContentType="newPassword" value={values.password} onChangeText={value => updateValue('password', value)} onBlur={() => setTouched(current => ({ ...current, password: true }))} onSubmitEditing={submit} invalid={Boolean(errors.password)} accessibilityHint={errors.password} trailing={<IconButton accessibilityLabel={showPassword ? 'Hide password' : 'Show password'} onPress={togglePasswordVisibility}><Icon name={showPassword ? 'eyeOff' : 'eye'} /></IconButton>} /></FormField>
+      <Button onPress={submit}>Create account</Button><Button variant="outline" onPress={() => { startDemoSession({ email: 'mock@example.com', fullName: 'Mock User' }); router.replace('/onboarding/role'); }}>Continue with mock account</Button>
+    </Stack><Stack horizontal space="xs" style={{ alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}><Text>Already have an account?</Text><TextLink href="/login">Log in</TextLink></Stack>
+  </Stack></FormScreen>;
 }
