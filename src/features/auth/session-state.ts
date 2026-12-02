@@ -1,6 +1,6 @@
 export type UserRole = 'buyer' | 'seller';
 export type DemoIdentity = { email: string; fullName: string | null };
-export type ContactDetails = { phone: string; address: string };
+export type ContactDetails = { phone: string; address: string; province?: string; city?: string; otherCity?: string };
 export type DemoSession = { identity: DemoIdentity | null; role: UserRole | null; contactDraft: ContactDetails; onboardingComplete: boolean };
 export const initialSession: DemoSession = { identity: null, role: null, contactDraft: { phone: '', address: '' }, onboardingComplete: false };
 type Action = { type: 'start'; identity: DemoIdentity } | { type: 'role'; role: UserRole } | { type: 'draft'; details: ContactDetails } | { type: 'complete'; details: ContactDetails } | { type: 'reset' };

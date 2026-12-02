@@ -3,7 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@/components/ui/box';
 import { Heading } from '@/components/ui/heading';
-import { CloseIcon, SearchIcon } from '@/components/ui/icon';
+import { CloseIcon } from '@/components/ui/icon';
 import { Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
@@ -19,26 +19,21 @@ export default function SellerHomeScreen() {
       <Box className="flex-1 w-full max-w-[440px] self-center" style={{ paddingHorizontal: horizontalPadding }}>
         <VStack className="flex-1 pt-6" space="xl">
           <VStack space="sm">
-            <Text
-              className="text-foreground"
-              size="sm"
-              style={{ fontFamily: theme.font.medium }}
-            >
-              Search buyer requests
-            </Text>
-            <Input className="min-h-12 rounded-lg border-0 bg-input px-4 shadow-none">
-              <InputIcon as={SearchIcon} className="h-5 w-5 text-muted-foreground" />
+            <Input className="min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none">
+              <VStack className="flex-1 py-2">
+                <Text className="text-sm text-muted-foreground">Search</Text>
               <InputField
                 accessibilityLabel="Search buyer requests"
                 aria-label="Search buyer requests"
                 autoCapitalize="none"
                 autoCorrect={false}
                 onChangeText={setQuery}
-                placeholder="Search buyer requests"
                 returnKeyType="search"
                 style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
                 value={query}
+                className="h-auto min-h-0 py-0"
               />
+              </VStack>
               {query.length > 0 ? (
                 <InputSlot
                   accessibilityLabel="Clear search"

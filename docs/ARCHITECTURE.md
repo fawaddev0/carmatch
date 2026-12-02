@@ -33,3 +33,6 @@ Authentication and onboarding use the in-memory session in `src/features/auth/`.
 A restart or reload clears the demo identity and profile. Passwords are validated
 locally and are never stored in that session. Protected routes are a navigation
 aid only; real authentication and authorization require a backend.
+
+Contact profiles include a Pakistan country code, province, city, and free-text
+address. Province and city options are local and do not verify an address.

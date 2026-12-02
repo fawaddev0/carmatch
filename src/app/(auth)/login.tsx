@@ -16,10 +16,8 @@ import {
   EyeIcon,
   EyeOffIcon,
   Icon,
-  LockIcon,
-  MailIcon,
 } from '@/components/ui/icon';
-import { Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
+import { Input, InputField, InputSlot } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import { theme } from '@/constants/theme';
@@ -115,21 +113,18 @@ export default function LoginScreen() {
                 >
                   Welcome back
                 </Heading>
-                <Text style={{ color: theme.muted }} className="leading-6">
-                  Sign in to continue finding the right car for you.
-                </Text>
               </VStack>
 
               <VStack space="lg">
                 <FormControl isInvalid={Boolean(errors.email)}>
-                  <FormControlLabel>
-                    <FormControlLabelText>Email</FormControlLabelText>
-                  </FormControlLabel>
                   <Input
-                    className={`min-h-12 rounded-xl border-0 bg-input px-3 shadow-none focus:border-0 web:focus-visible:ring-2 ${errors.email ? 'bg-destructive/10' : ''}`}
+                    className={`min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none focus:border-0 web:focus-visible:ring-2 ${errors.email ? 'bg-destructive/10' : ''}`}
                     isInvalid={Boolean(errors.email)}
                   >
-                    <InputIcon as={MailIcon} />
+                    <VStack className="flex-1 py-2">
+                      <FormControlLabel>
+                        <FormControlLabelText className="text-sm font-normal text-muted-foreground">Email</FormControlLabelText>
+                      </FormControlLabel>
                     <InputField
                       ref={node => {
                         emailRef.current = node as unknown as TextInputHandle | null;
@@ -151,8 +146,10 @@ export default function LoginScreen() {
                       accessibilityLabel="Email"
                       aria-label="Email"
                       accessibilityHint={errors.email}
-                      className="text-base"
+                      className="h-auto min-h-0 py-0 text-base"
+                      style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
                     />
+                  </VStack>
                   </Input>
                   {errors.email ? (
                     <FormControlError>
@@ -162,14 +159,14 @@ export default function LoginScreen() {
                 </FormControl>
 
                 <FormControl isInvalid={Boolean(errors.password)}>
-                  <FormControlLabel>
-                    <FormControlLabelText>Password</FormControlLabelText>
-                  </FormControlLabel>
                   <Input
-                    className={`min-h-12 rounded-xl border-0 bg-input px-3 shadow-none focus:border-0 web:focus-visible:ring-2 ${errors.password ? 'bg-destructive/10' : ''}`}
+                    className={`min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none focus:border-0 web:focus-visible:ring-2 ${errors.password ? 'bg-destructive/10' : ''}`}
                     isInvalid={Boolean(errors.password)}
                   >
-                    <InputIcon as={LockIcon} />
+                    <VStack className="flex-1 py-2">
+                      <FormControlLabel>
+                        <FormControlLabelText className="text-sm font-normal text-muted-foreground">Password</FormControlLabelText>
+                      </FormControlLabel>
                     <InputField
                       ref={node => {
                         passwordRef.current = node as unknown as TextInputHandle | null;
@@ -194,8 +191,10 @@ export default function LoginScreen() {
                       accessibilityLabel="Password"
                       aria-label="Password"
                       accessibilityHint={errors.password}
-                      className="text-base"
+                      className="h-auto min-h-0 py-0 text-base"
+                      style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
                     />
+                  </VStack>
                     <InputSlot
                       className="h-12 min-w-12"
                       accessibilityRole="button"
@@ -240,7 +239,7 @@ export default function LoginScreen() {
 
               <VStack space="md" className="items-center">
                 <Text style={{ color: theme.muted }}>
-                  New to CarMatch?{' '}
+                  Don't have an account?{' '}
                   <Link
                     href="/signup"
                     accessibilityRole="link"
@@ -248,9 +247,6 @@ export default function LoginScreen() {
                   >
                     Sign up
                   </Link>
-                </Text>
-                <Text className="text-center leading-5" style={{ color: theme.muted }} size="sm">
-                  Demo sign-in only. No account or password is saved.
                 </Text>
               </VStack>
             </VStack>

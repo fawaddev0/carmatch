@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Box } from '@/components/ui/box';
+import { HStack } from '@/components/ui/hstack';
 import { Button, ButtonText } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
 import { Radio, RadioGroup, RadioIndicator, RadioLabel } from '@/components/ui/radio';
@@ -41,9 +43,11 @@ export default function RoleOnboardingScreen() {
         >
           <VStack space="xl">
             <VStack space="sm">
-              <Text className="text-sm font-medium text-primary">Step 1 of 2</Text>
+              <HStack space="sm" accessibilityLabel="Setup progress: step 1 of 2" aria-label="Setup progress: step 1 of 2" role="progressbar" aria-valuemin={1} aria-valuemax={2} aria-valuenow={1} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: 2, now: 1 }}>
+                <Box className="h-2 flex-1 rounded-full bg-primary" />
+                <Box className="h-2 flex-1 rounded-full bg-input" />
+              </HStack>
               <Heading size="2xl" className="text-foreground">How will you use CarMatch?</Heading>
-              <Text className="text-base text-muted-foreground">Choose the role that fits what you need.</Text>
             </VStack>
 
             <RadioGroup
@@ -54,24 +58,20 @@ export default function RoleOnboardingScreen() {
             >
               <Radio
                 value="buyer"
-                accessibilityHint="Post what you need and connect with relevant sellers."
-                className={`items-start rounded-lg p-4 shadow-sm ${selectedRole === 'buyer' ? 'bg-accent' : 'bg-white'}`}
+                className={`items-start rounded-lg p-4 ${selectedRole === 'buyer' ? 'bg-accent' : 'bg-white'}`}
               >
                 <RadioIndicator className="mt-1 border-0 bg-input shadow-none data-[checked=true]:bg-primary web:focus-visible:ring-2 web:focus-visible:ring-primary" />
                 <VStack className="flex-1" space="xs">
-                  <RadioLabel size="md" className="font-semibold text-foreground">I’m buying a car</RadioLabel>
-                  <Text className="text-sm leading-5 text-muted-foreground">Post what you need and connect with relevant sellers.</Text>
+                  <RadioLabel size="md" className="font-semibold text-foreground">Buyer</RadioLabel>
                 </VStack>
               </Radio>
               <Radio
                 value="seller"
-                accessibilityHint="Find buyer requests that match the cars you can supply."
-                className={`items-start rounded-lg p-4 shadow-sm ${selectedRole === 'seller' ? 'bg-accent' : 'bg-white'}`}
+                className={`items-start rounded-lg p-4 ${selectedRole === 'seller' ? 'bg-accent' : 'bg-white'}`}
               >
                 <RadioIndicator className="mt-1 border-0 bg-input shadow-none data-[checked=true]:bg-primary web:focus-visible:ring-2 web:focus-visible:ring-primary" />
                 <VStack className="flex-1" space="xs">
-                  <RadioLabel size="md" className="font-semibold text-foreground">I’m selling cars</RadioLabel>
-                  <Text className="text-sm leading-5 text-muted-foreground">Find buyer requests that match the cars you can supply.</Text>
+                  <RadioLabel size="md" className="font-semibold text-foreground">Seller</RadioLabel>
                 </VStack>
               </Radio>
             </RadioGroup>

@@ -71,27 +71,25 @@ export default function SignupScreen() {
       >
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ flexGrow: 1 }}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
         >
-          <VStack className="mx-auto w-full max-w-[440px] flex-1 px-4 py-8 sm:px-6" space="xl">
+          <VStack className="mx-auto w-full max-w-[440px] px-4 py-8 sm:px-6" space="xl">
             <VStack space="xs">
               <Text style={{ color: theme.primary, fontFamily: theme.font.semibold, fontSize: 16 }}>CarMatch</Text>
               <Heading size="2xl" style={{ fontFamily: theme.font.semibold, color: theme.text }}>Create your account</Heading>
-              <Text style={{ color: theme.muted, fontFamily: theme.font.regular, fontSize: 16, lineHeight: 24 }}>
-                Join CarMatch to find the right connection for your next car.
-              </Text>
             </VStack>
 
             <VStack space="lg">
               <FormControl isInvalid={Boolean(errors.fullName)}>
-                <FormControlLabel>
-                  <FormControlLabelText style={{ color: theme.text, fontFamily: theme.font.medium }}>Full name</FormControlLabelText>
-                </FormControlLabel>
-                <Input className="min-h-12 border-0 bg-input px-4 shadow-none data-[focus=true]:bg-background data-[focus=true]:shadow-sm data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.fullName)}>
+                <Input className="min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.fullName)}>
+                  <VStack className="flex-1 py-2">
+                    <FormControlLabel>
+                      <FormControlLabelText className="text-sm font-normal text-muted-foreground">Full name</FormControlLabelText>
+                    </FormControlLabel>
                   <InputField
                     ref={nameRef as unknown as ComponentProps<typeof InputField>['ref']}
                     accessibilityLabel="Full name"
-                      aria-label="Full name"
+                    aria-label="Full name"
                     autoComplete="name"
                     autoCapitalize="words"
                     autoCorrect={false}
@@ -102,21 +100,24 @@ export default function SignupScreen() {
                     onChangeText={value => updateValue('fullName', value)}
                     onBlur={() => setTouched(current => ({ ...current, fullName: true }))}
                     onSubmitEditing={() => emailRef.current?.focus()}
+                    className="h-auto min-h-0 py-0"
                     style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
                   />
+                  </VStack>
                 </Input>
                 {errors.fullName ? <SignupError message={errors.fullName} /> : null}
               </FormControl>
 
               <FormControl isInvalid={Boolean(errors.email)}>
-                <FormControlLabel>
-                  <FormControlLabelText style={{ color: theme.text, fontFamily: theme.font.medium }}>Email</FormControlLabelText>
-                </FormControlLabel>
-                <Input className="min-h-12 border-0 bg-input px-4 shadow-none data-[focus=true]:bg-background data-[focus=true]:shadow-sm data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.email)}>
+                <Input className="min-h-[72px] rounded-md border-0 bg-input px-3 shadow-none data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.email)}>
+                  <VStack className="flex-1 py-2">
+                    <FormControlLabel>
+                      <FormControlLabelText className="text-sm font-normal text-muted-foreground">Email</FormControlLabelText>
+                    </FormControlLabel>
                   <InputField
                     ref={emailRef as unknown as ComponentProps<typeof InputField>['ref']}
                     accessibilityLabel="Email"
-                      aria-label="Email"
+                    aria-label="Email"
                     autoComplete="email"
                     autoCapitalize="none"
                     autoCorrect={false}
@@ -129,21 +130,24 @@ export default function SignupScreen() {
                     onChangeText={value => updateValue('email', value)}
                     onBlur={() => setTouched(current => ({ ...current, email: true }))}
                     onSubmitEditing={() => passwordRef.current?.focus()}
+                    className="h-auto min-h-0 py-0"
                     style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
                   />
+                  </VStack>
                 </Input>
                 {errors.email ? <SignupError message={errors.email} /> : null}
               </FormControl>
 
               <FormControl isInvalid={Boolean(errors.password)}>
-                <FormControlLabel>
-                  <FormControlLabelText style={{ color: theme.text, fontFamily: theme.font.medium }}>Password</FormControlLabelText>
-                </FormControlLabel>
-                <Input className="min-h-12 border-0 bg-input pl-4 pr-1 shadow-none data-[focus=true]:bg-background data-[focus=true]:shadow-sm data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.password)}>
+                <Input className="min-h-[72px] rounded-md border-0 bg-input pl-3 pr-1 shadow-none data-[focus=true]:web:ring-2 data-[focus=true]:web:ring-ring/50" isInvalid={Boolean(errors.password)}>
+                  <VStack className="flex-1 py-2">
+                    <FormControlLabel>
+                      <FormControlLabelText className="text-sm font-normal text-muted-foreground">Password</FormControlLabelText>
+                    </FormControlLabel>
                   <InputField
                     ref={passwordRef as unknown as ComponentProps<typeof InputField>['ref']}
                     accessibilityLabel="Password"
-                      aria-label="Password"
+                    aria-label="Password"
                     autoComplete="new-password"
                     autoCapitalize="none"
                     autoCorrect={false}
@@ -156,8 +160,10 @@ export default function SignupScreen() {
                     onChangeText={value => updateValue('password', value)}
                     onBlur={() => setTouched(current => ({ ...current, password: true }))}
                     onSubmitEditing={submit}
+                    className="h-auto min-h-0 py-0"
                     style={{ color: theme.text, fontFamily: theme.font.regular, fontSize: 16 }}
                   />
+                  </VStack>
                   <InputSlot
                     accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
                     accessibilityRole="button"
@@ -185,10 +191,7 @@ export default function SignupScreen() {
               </Button>
             </VStack>
 
-            <VStack className="mt-auto" space="md">
-              <Text accessibilityLiveRegion="polite" style={{ color: theme.muted, fontFamily: theme.font.regular, fontSize: 14, lineHeight: 20 }}>
-                Demo only. No real account is created and your password is not saved.
-              </Text>
+            <VStack space="md">
               <Text style={{ color: theme.muted, fontFamily: theme.font.regular, fontSize: 16, textAlign: 'center' }}>
                 Already have an account?{' '}
                 <Link href="/login" accessibilityRole="link" style={{ color: theme.primary, fontFamily: theme.font.semibold }}>
