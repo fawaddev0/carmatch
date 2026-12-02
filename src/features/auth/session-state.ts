@@ -16,8 +16,8 @@ export function sessionReducer(state: DemoSession, action: Action): DemoSession 
     case 'reset': return initialSession;
   }
 }
-export function destination(state: DemoSession): '/login' | '/onboarding/role' | '/buyer' | '/seller' {
+export function destination(state: DemoSession): '/login' | '/onboarding/role' | '/home' {
   if (!state.identity) return '/login';
   if (!state.onboardingComplete || !state.role) return '/onboarding/role';
-  return state.role === 'buyer' ? '/buyer' : '/seller';
+  return '/home';
 }
