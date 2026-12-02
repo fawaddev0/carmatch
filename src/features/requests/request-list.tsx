@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Card, Stack } from '@/components/ui/layout';
@@ -11,10 +10,9 @@ function postedAgo(date: string): string {
   return `Posted ${days}d ago`;
 }
 
-export function RequestList({ requests, emptyMessage }: { requests: BuyerRequest[]; emptyMessage: string }) {
-  const [selectedRequest, setSelectedRequest] = useState<BuyerRequest | null>(null);
+export function RequestList({ requests, emptyMessage, onViewOffer, feedbackRequestId, seller = false }: { seller?: boolean; requests: BuyerRequest[]; emptyMessage: string; onViewOffer: (request: BuyerRequest) => void; feedbackRequestId?: string }) {
   if (!requests.length) return <Text>{emptyMessage}</Text>;
-  return <Stack space="xl">{requests.map(request => <Card key={`${request.buyer_id}-${request.make}-${request.model}-${request.year}`} variant="outlined"><Stack space="md">
+  return <Stack space="xl">{requests.map(request => <Card key={request.id} variant="outlined"><Stack space="md">
     <Stack space="xs">
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md }}>
         <Heading variant="displaySm" style={{ flexShrink: 1 }}>{request.make} {request.model}</Heading>
@@ -36,7 +34,7 @@ export function RequestList({ requests, emptyMessage }: { requests: BuyerRequest
         <Text style={{ color: colors.muted }}>{item.label}</Text><Text style={{ color: colors.ink, textAlign: 'right', flexShrink: 1 }}>{item.value}</Text>
       </View>)}
     </Stack>
-    <Button variant="primary" onPress={() => setSelectedRequest(request)}>View offer</Button>
-    {selectedRequest === request && <Text>Offer details are not available yet.</Text>}
+    <Button variant="primary" onPress={() => onViewOffer(request)}>{seller ? 'Send offer' : 'View offer'}</Button>
+    {feedbackRequestId === request.id && <Text>Offer details are not available yet.</Text>}
   </Stack></Card>)}</Stack>;
 }

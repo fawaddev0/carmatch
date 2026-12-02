@@ -20,3 +20,7 @@ plans/archive/           Superseded historical plans
 ```
 
 Keep feature behavior in its feature module and reusable UI in `components/ui`. Avoid placing helpers in `app`, where Expo Router treats files as routes.
+
+Screens that can be accessed from bottom nav should never have a header
+
+Seller request details use the protected root-stack route `request-details/[id]`, outside the tab navigator. The requests, offers, and inventory features separate containers (session, selection, and navigation) from props-only screen presentations. Their data currently comes from local fixtures; offers and inventory are scoped to the signed-in seller. Buyer Offers and Inventory retain their placeholders.

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Stack } from '@/components/ui/layout';
 import { Heading, Text } from '@/components/ui/text';
 import { colors, elevation, metrics, radii, spacing } from '@/constants/design-tokens';
+import { useDemoSession } from '@/features/auth/session';
 import { filterBuyerRequests } from '@/features/requests/mock-data';
 import { RequestList } from '@/features/requests/request-list';
 
@@ -51,18 +53,23 @@ function BrandGrid() {
 
 export default function SellerHomeScreen() {
   const [query, setQuery] = useState('');
+  const { session } = useDemoSession();
+  const name = session.identity?.fullName?.trim() || 'seller';
   return <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.canvas }}>
     <ScrollView keyboardShouldPersistTaps="handled">
       <View style={{ width: '100%', paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xxl }}>
         <Stack space="lg" style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
-          <Heading variant="displayXl">CarMatch</Heading>
-          <View style={{ ...elevation, borderRadius: radii.full }}><Input containerStyle={{ minHeight: metrics.searchHeight, borderRadius: radii.full }} accessibilityLabel="Search buyer requests" autoCapitalize="none" autoCorrect={false} onChangeText={setQuery} returnKeyType="search" value={query} leading={<Icon name="search" />} trailing={query.length ? <IconButton accessibilityLabel="Clear search" onPress={() => setQuery('')}><Icon name="close" /></IconButton> : null} /></View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.base }}>
+            <View style={{ flex: 1 }}><Text variant="bodySm">Welcome</Text><Heading variant="displayXl">{name}</Heading></View>
+            <Image source={require('../../../assets/images/mock-avatar.webp')} accessible={false} contentFit="cover" style={{ width: metrics.iconLarge, height: metrics.iconLarge, borderRadius: radii.full, backgroundColor: colors.surfaceStrong }} />
+          </View>
+          <View style={{ ...elevation, borderRadius: radii.full }}><Input containerStyle={{ minHeight: metrics.searchHeight, borderRadius: radii.full, paddingHorizontal: spacing.sm }} accessibilityLabel="Search buyer requests" placeholder="Search buyer requests" autoCapitalize="none" autoCorrect={false} onChangeText={setQuery} returnKeyType="search" value={query} leading={<Icon name="search" />} trailing={query.length ? <IconButton accessibilityLabel="Clear search" onPress={() => setQuery('')}><Icon name="close" /></IconButton> : null} /></View>
         </Stack>
       </View>
       <Stack space="lg" style={{ width: '100%', maxWidth: 488, alignSelf: 'center', paddingHorizontal: spacing.lg }}>
         <BrandGrid />
         <Heading variant="displayMd" style={{ marginTop: spacing.lg }}>Buyer requests</Heading>
-        <RequestList requests={filterBuyerRequests(query)} emptyMessage="No buyer requests match your search." />
+        <RequestList seller requests={filterBuyerRequests(query)} emptyMessage="No buyer requests match your search." onViewOffer={request => router.push({ pathname: '/request-details/[id]', params: { id: request.id } })} />
       </Stack>
     </ScrollView>
   </SafeAreaView>;

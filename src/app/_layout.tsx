@@ -11,7 +11,7 @@ function Routes() {
     <Stack.Protected guard={__DEV__}><Stack.Screen name="(dev)/design-system" /></Stack.Protected>
     <Stack.Protected guard={!session.identity}><Stack.Screen name="(auth)/login" /><Stack.Screen name="(auth)/signup" /></Stack.Protected>
     <Stack.Protected guard={!!session.identity && !session.onboardingComplete}><Stack.Screen name="(onboarding)/onboarding/role" /><Stack.Protected guard={!!session.role}><Stack.Screen name="(onboarding)/onboarding/details" /></Stack.Protected></Stack.Protected>
-    <Stack.Protected guard={!!session.identity && session.onboardingComplete && !!session.role}><Stack.Screen name="(home)" /></Stack.Protected>
+    <Stack.Protected guard={!!session.identity && session.onboardingComplete && !!session.role}><Stack.Screen name="(home)" /><Stack.Protected guard={session.role === 'seller'}><Stack.Screen name="request-details/[id]" /></Stack.Protected></Stack.Protected>
   </Stack>;
 }
 export default function RootLayout() {
