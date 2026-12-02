@@ -53,5 +53,5 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Design system
 
-Reusable BMW-guide controls live in `src/components/ui/bmw/`; design tokens and typography live in `src/constants/`. The development-only `/design-system` route previews the controls. See `docs/DESIGN.md` for component usage, font status, and guide interpretation.
+- Reusable BMW-guide controls live in `src/components/ui/bmw/`; design tokens and typography live in `src/constants/`. The development-only `/design-system` route previews the controls. See `docs/DESIGN.md` for component usage, font status, and guide interpretation.
 - Before creating any UI component or adding new styles or upating layout, refer to DESIGN.md file in this project and follow its guidelines and values exactly

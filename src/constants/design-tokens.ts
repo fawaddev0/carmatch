@@ -5,7 +5,7 @@ export const colors = {
   canvas: '#000000', surfaceCard: '#1a1a1a', surfaceElevated: '#262626',
   surfaceSoft: '#0d0d0d', onPrimary: '#000000', onDark: '#ffffff',
   mBlueLight: '#0066b1', mBlueDark: '#1c69d4', mRed: '#e22718',
-  bmwBlue: '#1c69d4', electricBlue: '#0653b6', carbonGray: '#2b2b2b',
+  bmwBlue: '#1c69d4', electricBlue: '#0653b6', headerOrange: '#a64800', offerOrange: '#ff5b00', carbonGray: '#2b2b2b',
   warning: '#f4b400', success: '#0fa336',
 } as const;
 

@@ -1,7 +1,21 @@
-import { View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Heading } from '@/components/ui/bmw/text';
+import { Stack } from '@/components/ui/bmw/layout';
+import { Heading, Text } from '@/components/ui/bmw/text';
 import { colors, spacing } from '@/constants/design-tokens';
+import { useDemoSession } from '@/features/auth/session';
+import { requestsForBuyer } from '@/features/requests/mock-data';
+import { RequestList } from '@/features/requests/request-list';
+
 export default function BuyerHomeScreen() {
-  return <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas }}><View style={{ flex: 1, justifyContent: 'center', width: '100%', maxWidth: 440, alignSelf: 'center', paddingHorizontal: spacing.lg }}><Heading>Welcome buyer</Heading></View></SafeAreaView>;
+  const { session } = useDemoSession();
+  const requests = requestsForBuyer(session.identity?.id);
+  return <SafeAreaView style={{ flex: 1, backgroundColor: colors.canvas }}>
+    <ScrollView contentContainerStyle={{ padding: spacing.lg }}>
+      <Stack space="lg" style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
+        <Stack space="xs"><Heading>Welcome {session.identity?.fullName ?? 'buyer'}</Heading><Text>Your buyer requests</Text></Stack>
+        <RequestList requests={requests} emptyMessage="You have no buyer requests yet." />
+      </Stack>
+    </ScrollView>
+  </SafeAreaView>;
 }
