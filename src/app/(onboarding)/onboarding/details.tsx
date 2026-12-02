@@ -54,5 +54,6 @@ export default function ContactDetailsScreen() {
       {draft.city === 'Other' ? <FormField label="City name"><Input accessibilityLabel="City name" value={draft.otherCity ?? ''} onChangeText={otherCity => update({ ...draft, otherCity })} onBlur={validate} placeholder="Enter your city" /></FormField> : null}
       <FormField label="Address" error={errors.address}><Input ref={addressRef} value={draft.address} onChangeText={address => update({ ...draft, address })} onBlur={validate} accessibilityLabel="Address" accessibilityHint={errors.address} invalid={Boolean(errors.address)} placeholder="Street address" autoComplete="street-address" returnKeyType="done" onSubmitEditing={finish} /></FormField>
     </Stack><Button onPress={finish} accessibilityLabel="Finish onboarding">Finish setup</Button>
+    <Button variant="outline" onPress={() => { completeOnboarding({ phone: '+923001234567', province: 'Sindh', city: 'Karachi', address: '123 Example Street' }); router.replace('/'); }}>Continue with mock data</Button>
   </Stack></FormScreen>;
 }

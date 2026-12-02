@@ -8,7 +8,7 @@ export const FieldErrorContext = createContext<string | undefined>(undefined);
 
 export function FormField({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   const errorId = useId();
-  return <FieldErrorContext.Provider value={error ? errorId : undefined}><View style={{ gap: spacing.xs }}><Text variant="bodySm" style={{ color: colors.onDark }}>{label}</Text>{children}{error ? <Text nativeID={errorId} accessibilityRole="alert" accessibilityLiveRegion="polite" variant="bodySm" style={{ color: colors.onDark }}>{error}</Text> : null}</View></FieldErrorContext.Provider>;
+  return <FieldErrorContext.Provider value={error ? errorId : undefined}><View style={{ gap: spacing.xs }}><Text variant="bodySm" style={{ color: colors.onDark, textTransform: 'uppercase', fontWeight: '500' }}>{label}</Text>{children}{error ? <Text nativeID={errorId} accessibilityRole="alert" accessibilityLiveRegion="polite" variant="bodySm" style={{ color: colors.onDark }}>{error}</Text> : null}</View></FieldErrorContext.Provider>;
 }
 
 type InputProps = TextInputProps & { invalid?: boolean; leading?: ReactNode; trailing?: ReactNode };

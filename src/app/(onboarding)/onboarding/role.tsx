@@ -35,5 +35,6 @@ export default function RoleOnboardingScreen() {
     <RadioGroup value={selectedRole ?? ''} onChange={chooseRole} label="Choose how you will use CarMatch" options={[{ label: 'Buyer', value: 'buyer' }, { label: 'Seller', value: 'seller' }]} />
     {showError ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite">Choose a role to continue.</Text> : null}
     <Button accessibilityLabel="Continue to contact details" onPress={continueOnboarding}>Continue</Button>
+    <Button variant="outline" onPress={() => { setRole(selectedRole ?? 'buyer'); router.push('/onboarding/details'); }}>Continue with mock data</Button>
   </Stack></FormScreen>;
 }
