@@ -1,3 +1,3 @@
-import { PlaceholderScreen } from '@/features/home/placeholder-screen';
+import AccountScreen from '@/features/account/account-screen';
 
-export default function Screen() { return <PlaceholderScreen title="Account" />; }
+export default AccountScreen;
