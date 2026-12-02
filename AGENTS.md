@@ -49,3 +49,9 @@ Docs: https://docs.expo.dev/eas/index.md
 - For any non-trivial feature, write a plan before coding.
 - Save plans in `plans/<feature>/`. Use kebab-case for `<feature>`.
 - Get my approval on the plan before implementing.
+
+
+## Design system
+
+Reusable BMW-guide controls live in `src/components/ui/bmw/`; design tokens and typography live in `src/constants/`. The development-only `/design-system` route previews the controls. See `docs/DESIGN.md` for component usage, font status, and guide interpretation.
+- Before creating any UI component or adding new styles or upating layout, refer to DESIGN.md file in this project and follow its guidelines and values exactly
