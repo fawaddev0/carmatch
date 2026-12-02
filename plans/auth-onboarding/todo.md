@@ -1,3 +1,5 @@
+> Visual requirements superseded by [Airbnb design migration](../airbnb-design-migration/plan.md). Behavior requirements remain relevant.
+
 # Authentication and onboarding implementation checklist
 
 Status: Implementation in progress. User approved the plan, then requested no further testing. Integration is not ready to merge because browser inspection found broken styling.

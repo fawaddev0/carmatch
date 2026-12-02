@@ -1,11 +1,12 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
 import { SessionProvider, useDemoSession } from '@/features/auth/session';
-import { colors } from '@/constants/design-tokens';
+import { theme } from '@/constants/theme';
 
 function Routes() {
   const { session } = useDemoSession();
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas } }}>
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.canvas } }}>
     <Stack.Screen name="index" />
     <Stack.Protected guard={__DEV__}><Stack.Screen name="(dev)/design-system" /></Stack.Protected>
     <Stack.Protected guard={!session.identity}><Stack.Screen name="(auth)/login" /><Stack.Screen name="(auth)/signup" /></Stack.Protected>
@@ -14,5 +15,7 @@ function Routes() {
   </Stack>;
 }
 export default function RootLayout() {
-  return <SessionProvider><StatusBar style="light" /><Routes /></SessionProvider>;
+  const [loaded, error] = useFonts([{ fontFamily: 'Figtree', fontDefinitions: [{ path: require('../../assets/fonts/Figtree-Variable.ttf'), weight: '300 900' }] }]);
+  if (!loaded && !error) return null;
+  return <SessionProvider><StatusBar style="dark" /><Routes /></SessionProvider>;
 }

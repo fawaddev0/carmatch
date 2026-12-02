@@ -1,20 +1,25 @@
 import type { TextStyle } from 'react-native';
-
-// BMW Type Next Latin files are not bundled. Omitting fontFamily uses the
-// platform system fallback described in DESIGN.md until licensed files exist.
+export const webFontFamily = 'Figtree, -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif';
+const family = { fontFamily: 'Figtree' };
 export const typography = {
-  displayXl: { fontSize: 80, fontWeight: '700', lineHeight: 80, letterSpacing: 0 },
-  displayLg: { fontSize: 56, fontWeight: '700', lineHeight: 58.8, letterSpacing: 0 },
-  displayMd: { fontSize: 40, fontWeight: '700', lineHeight: 44, letterSpacing: 0 },
-  displaySm: { fontSize: 32, fontWeight: '700', lineHeight: 36.8, letterSpacing: 0 },
-  titleLg: { fontSize: 24, fontWeight: '700', lineHeight: 31.2, letterSpacing: 0 },
-  titleMd: { fontSize: 20, fontWeight: '400', lineHeight: 28, letterSpacing: 0 },
-  titleSm: { fontSize: 18, fontWeight: '400', lineHeight: 25.2, letterSpacing: 0 },
-  label: { fontSize: 14, fontWeight: '700', lineHeight: 18.2, letterSpacing: 1.5 },
-  bodyMd: { fontSize: 16, fontWeight: '300', lineHeight: 24, letterSpacing: 0 },
-  bodySm: { fontSize: 14, fontWeight: '300', lineHeight: 21, letterSpacing: 0 },
-  caption: { fontSize: 12, fontWeight: '400', lineHeight: 16.8, letterSpacing: 0.5 },
-  button: { fontSize: 14, fontWeight: '700', lineHeight: 14, letterSpacing: 1.5 },
-  navLink: { fontSize: 14, fontWeight: '400', lineHeight: 19.6, letterSpacing: 0.5 },
+  displayXl: { fontSize: 28, fontWeight: '700', lineHeight: 40.04, letterSpacing: 0 },
+  displayLg: { fontSize: 22, fontWeight: '500', lineHeight: 25.96, letterSpacing: -0.44 },
+  displayMd: { fontSize: 21, fontWeight: '700', lineHeight: 30.03, letterSpacing: 0 },
+  displaySm: { fontSize: 20, fontWeight: '600', lineHeight: 24, letterSpacing: -0.18 },
+  titleMd: { fontSize: 16, fontWeight: '600', lineHeight: 20, letterSpacing: 0 },
+  titleSm: { fontSize: 16, fontWeight: '500', lineHeight: 20, letterSpacing: 0 },
+  ratingDisplay: { fontSize: 64, fontWeight: '700', lineHeight: 70.4, letterSpacing: -1 },
+  bodyMd: { fontSize: 16, fontWeight: '400', lineHeight: 24, letterSpacing: 0 },
+  bodySm: { fontSize: 14, fontWeight: '400', lineHeight: 20.02, letterSpacing: 0 },
+  caption: { fontSize: 14, fontWeight: '500', lineHeight: 18.06, letterSpacing: 0 },
+  captionSm: { fontSize: 13, fontWeight: '400', lineHeight: 15.99, letterSpacing: 0 },
+  badge: { fontSize: 11, fontWeight: '600', lineHeight: 12.98, letterSpacing: 0 },
+  microLabel: { fontSize: 12, fontWeight: '700', lineHeight: 15.96, letterSpacing: 0 },
+  uppercaseTag: { fontSize: 8, fontWeight: '700', lineHeight: 10, letterSpacing: 0.32, textTransform: 'uppercase' },
+  buttonMd: { fontSize: 16, fontWeight: '500', lineHeight: 20, letterSpacing: 0 },
+  buttonSm: { fontSize: 14, fontWeight: '500', lineHeight: 18.06, letterSpacing: 0 },
+  link: { fontSize: 14, fontWeight: '400', lineHeight: 20.02, letterSpacing: 0 },
+  navLink: { fontSize: 16, fontWeight: '600', lineHeight: 20, letterSpacing: 0 },
 } as const satisfies Record<string, TextStyle>;
+export const systemFont = family;
 export type TypographyVariant = keyof typeof typography;

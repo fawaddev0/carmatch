@@ -1,29 +1,22 @@
-# Folder structure
-carmatch/
-├── src/
-│   ├── app/                  # Expo Router — All routes live here
-│   │   ├── _layout.tsx
-│   │   ├── index.tsx         # Home screen
-│   │   ├── (tabs)/           # Grouped routes
-│   │   ├── profile/
-│   │   └── settings.tsx
-│   ├── components/           # Reusable UI components
-│   │   ├── ui/               # Design System (Button, Card, Input...)
-│   │   └── common/           # Generic components
-│   ├── features/             # Feature-based modules (Crucial for scaling)
-│   │   ├── auth/
-│   │   ├── feed/
-│   │   └── profile/
-│   ├── hooks/                # Global custom hooks
-│   ├── lib/                  # API clients, utils, third-party configs
-│   ├── store/                # Global state management
-│   ├── types/                # Global TypeScript definitions
-│   ├── constants/            # Theme, metrics, config constants
-│   └── utils/                # Helper functions
-├── assets/
-├── scripts/
-├── app.json
-├── eas.json
-├── package.json
-└── tsconfig.json
+# Architecture
 
+Expo Router routes and layouts stay in `src/app/`; implementation belongs outside the route tree.
+
+```text
+src/
+  app/
+    (auth)/              Login and signup routes
+    (onboarding)/        Role and contact details routes
+    (home)/              Tabs and destinations
+    (dev)/               Development-only design gallery
+  components/ui/         Shared cross-platform controls, including .web variants
+  constants/             Design tokens, typography, static light theme
+  features/
+    auth/                Session and authentication logic
+    onboarding/          Location and validation logic
+    home/                Home and placeholder screens
+    requests/            Request data and presentation
+plans/archive/           Superseded historical plans
+```
+
+Keep feature behavior in its feature module and reusable UI in `components/ui`. Avoid placing helpers in `app`, where Expo Router treats files as routes.

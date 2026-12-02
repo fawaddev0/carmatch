@@ -1,3 +1,5 @@
+> Visual requirements superseded by [Airbnb design migration](../../airbnb-design-migration/plan.md). This record remains historical; behavior requirements remain relevant.
+
 # BMW design system and gluestack migration
 
 Status: Implementation in progress; core migration is implemented. Native inspection and licensed BMW fonts remain outstanding. The user requested no tests.

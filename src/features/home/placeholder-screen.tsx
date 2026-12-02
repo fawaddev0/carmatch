@@ -1,6 +1,6 @@
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Stack } from '@/components/ui/bmw/layout';
-import { Heading, Text } from '@/components/ui/bmw/text';
+import { Stack } from '@/components/ui/layout';
+import { Heading, Text } from '@/components/ui/text';
 import { colors, spacing } from '@/constants/design-tokens';
 
 export function PlaceholderScreen({ title }: { title: string }) {

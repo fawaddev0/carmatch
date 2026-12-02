@@ -1,3 +1,5 @@
+> Visual requirements superseded by [Airbnb design migration](../airbnb-design-migration/plan.md). Behavior requirements remain relevant.
+
 # Plan: Authentication, onboarding, and role home screens
 
 Status: Approved; implementation in progress. User requested no further testing during integration.
