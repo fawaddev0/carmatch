@@ -25,3 +25,15 @@ export function filterBuyerRequests(query: string, records: readonly BuyerReques
 export function requestById(id: string, records: readonly BuyerRequest[] = buyerRequests): BuyerRequest | undefined {
   return records.find(request => request.id === id);
 }
+
+// Demo viewers are tied to fixture request IDs; newly posted requests start empty.
+const requestViewerNames: Record<string, readonly string[]> = {
+  'corolla-grande': ['Alex Carter', 'Jason Malik'],
+  'civic-oriel': ['Alex Carter'],
+  'city-aspire': ['Alex Carter', 'Jason Malik'],
+  'alto-vxl': ['Jason Malik'],
+};
+
+export function viewersForRequest(requestId: string): readonly string[] {
+  return requestViewerNames[requestId] ?? [];
+}
