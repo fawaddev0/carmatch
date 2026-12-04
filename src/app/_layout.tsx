@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SessionProvider, useDemoSession } from '@/features/auth/session';
+import { RequestProvider } from '@/features/requests/request-context';
 import { InventoryProvider } from '@/features/inventory/inventory-context';
 import { theme } from '@/constants/theme';
 
@@ -18,5 +19,5 @@ function Routes() {
 export default function RootLayout() {
   const [loaded, error] = useFonts([{ fontFamily: 'Figtree', fontDefinitions: [{ path: require('../../assets/fonts/Figtree-Variable.ttf'), weight: '300 900' }] }]);
   if (!loaded && !error) return null;
-  return <SessionProvider><InventoryProvider><StatusBar style="dark" /><Routes /></InventoryProvider></SessionProvider>;
+  return <SessionProvider><InventoryProvider><RequestProvider><StatusBar style="dark" /><Routes /></RequestProvider></InventoryProvider></SessionProvider>;
 }

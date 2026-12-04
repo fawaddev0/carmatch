@@ -1,6 +1,8 @@
 export type SellerOffer = {
   id: string;
   sellerId: string;
+  buyerId?: string;
+  requestId?: string;
   vehicle: string;
   variant: string;
   year: number;
@@ -26,4 +28,8 @@ export function offersForSeller(sellerId: string | undefined, records: readonly 
 export function sellerOfferStats(sellerId: string | undefined, records: readonly SellerOffer[] = sellerOffers) {
   const offers = offersForSeller(sellerId, records);
   return { total: offers.length, accepted: offers.filter(offer => offer.status === 'accepted').length, rejected: offers.filter(offer => offer.status === 'rejected').length };
+}
+
+export function offersForBuyer(buyerId: string | undefined, requestIds: readonly string[], records: readonly SellerOffer[] = sellerOffers) {
+  return buyerId ? records.filter(offer => offer.buyerId === buyerId && !!offer.requestId && requestIds.includes(offer.requestId)) : [];
 }

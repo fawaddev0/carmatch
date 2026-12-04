@@ -13,15 +13,15 @@ export const buyerRequests: BuyerRequest[] = [
   { id: 'alto-vxl', make: 'Suzuki', model: 'Alto', variant: 'VXL', year: 2023, budget: 3200000, transmission: 'Automatic', fuel_type: 'Petrol', color: 'Silver', is_urgent: true, buyer_id: 'newton', posted_at: '2026-11-28T00:00:00+05:00' },
 ];
 
-export function requestsForBuyer(buyerId: string | undefined): BuyerRequest[] {
-  return buyerRequests.filter(request => request.buyer_id === buyerId);
+export function requestsForBuyer(buyerId: string | undefined, records: readonly BuyerRequest[] = buyerRequests): BuyerRequest[] {
+  return records.filter(request => request.buyer_id === buyerId);
 }
 
-export function filterBuyerRequests(query: string): BuyerRequest[] {
+export function filterBuyerRequests(query: string, records: readonly BuyerRequest[] = buyerRequests): BuyerRequest[] {
   const term = query.trim().toLowerCase();
-  return buyerRequests.filter(request => [request.make, request.model, request.variant, String(request.year), request.transmission, request.fuel_type, request.color].some(value => value.toLowerCase().includes(term)));
+  return records.filter(request => [request.make, request.model, request.variant, String(request.year), request.transmission, request.fuel_type, request.color].some(value => value.toLowerCase().includes(term)));
 }
 
-export function requestById(id: string): BuyerRequest | undefined {
-  return buyerRequests.find(request => request.id === id);
+export function requestById(id: string, records: readonly BuyerRequest[] = buyerRequests): BuyerRequest | undefined {
+  return records.find(request => request.id === id);
 }
