@@ -24,6 +24,6 @@ export default function RequestDetailsContainer() {
     { label: 'Transmission', value: request.transmission }, { label: 'Fuel type', value: request.fuel_type },
     { label: 'Color', value: request.color },
   ] : undefined;
-  const buyer = request ? mockAccounts.find(account => account.role === 'buyer' && account.identity.id === request.buyer_id) : undefined;
+  const buyer = session.role === 'seller' && request ? mockAccounts.find(account => account.role === 'buyer' && account.identity.id === request.buyer_id) : undefined;
   return <RequestDetailsScreen buyer={buyer ? { name: buyer.identity.fullName ?? 'Buyer', address: buyer.details.address } : undefined} budget={request ? `PKR ${request.budget.toLocaleString('en-PK')}` : undefined} title={request ? `${request.make} ${request.model} ${request.variant}` : undefined} items={items} onBack={() => router.canGoBack() ? router.back() : router.replace('/home')} cars={inventory} buyerOffers={session.role === 'buyer' && request ? offersForBuyer(buyerRequestKey(session.identity), [request.id], offers) : undefined} buyerBudget={request?.budget} canSendOffer={session.role === 'seller'} />;
 }
