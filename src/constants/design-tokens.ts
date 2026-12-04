@@ -7,6 +7,9 @@ export const colors = {
   ink: '#222222', body: '#3f3f3f', muted: '#6a6a6a', mutedSoft: '#929292',
   hairline: '#dddddd', hairlineSoft: '#ebebeb', borderStrong: '#c1c1c1',
   canvas: '#ffffff', surfaceSoft: '#f7f7f7', surfaceCard: '#ffffff', surfaceStrong: '#f2f2f2',
+  statusSuccess: '#166534', statusSuccessSurface: '#dcfce7',
+  statusWarning: '#854d0e', statusWarningSurface: '#fef9c3',
+  statusError: '#991b1b', statusErrorSurface: '#fee2e2',
   onPrimary: '#ffffff', onDark: '#ffffff', legalLink: '#428bff', starRating: '#222222', scrim: '#000000',
 } as const;
 export const spacing = { xxs: 2, xs: 4, sm: 8, md: 12, base: 16, lg: 24, xl: 32, xxl: 48, section: 64 } as const;
