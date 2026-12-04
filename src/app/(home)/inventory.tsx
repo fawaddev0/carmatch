@@ -1,3 +1,1 @@
-import { PlaceholderScreen } from '@/features/home/placeholder-screen';
-
-export default function Screen() { return <PlaceholderScreen title="Inventory" />; }
+export { default } from '@/features/inventory/seller-inventory-container';

@@ -54,3 +54,7 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Design system
+
+The visual reference is [DESIGN.md](DESIGN.md); implementation details are in [docs/DESIGN-IMPLEMENTATION.md](docs/DESIGN-IMPLEMENTATION.md). Shared controls live in `src/components/ui/`. Open `/design-system` in development to preview them. Native and web use the bundled Figtree font with system fallbacks; Cereal and Circular are not bundled.

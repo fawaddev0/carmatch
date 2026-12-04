@@ -1,3 +1,5 @@
+> Visual requirements superseded by [Airbnb design migration](../airbnb-design-migration/plan.md). Behavior requirements remain relevant.
+
 # Bottom navigation
 
 ## Goal
