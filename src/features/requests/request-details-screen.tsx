@@ -7,6 +7,9 @@ import { Icon } from '@/components/ui/icon';
 import { Input } from '@/components/ui/input';
 import { Heading, Text } from '@/components/ui/text';
 import type { InventoryCar } from '@/features/inventory/mock-data';
+import { BuyerOfferCard } from '@/features/offers/buyer-offer-card';
+import { photosForBuyerOffer } from '@/features/offers/buyer-offer-photos';
+import type { SellerOffer } from '@/features/offers/mock-data';
 import { colors, radii, spacing } from '@/constants/design-tokens';
 
 function createSheetPanResponder(minHeight: number, maxHeight: number, setHeight: React.Dispatch<React.SetStateAction<number>>) {
@@ -22,8 +25,8 @@ function createSheetPanResponder(minHeight: number, maxHeight: number, setHeight
   });
 }
 
-type Props = { title?: string; items?: readonly { label: string; value: string }[]; budget?: string; buyer?: { name: string; address: string }; onBack: () => void; cars: InventoryCar[] };
-export function RequestDetailsScreen({ title, items, budget, buyer, onBack, cars }: Props) {
+type Props = { title?: string; items?: readonly { label: string; value: string }[]; budget?: string; buyer?: { name: string; address: string }; onBack: () => void; cars: InventoryCar[]; canSendOffer: boolean; buyerOffers?: SellerOffer[]; buyerBudget?: number };
+export function RequestDetailsScreen({ title, items, budget, buyer, onBack, cars, canSendOffer, buyerOffers, buyerBudget }: Props) {
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
   const [sheetHeight, setSheetHeight] = useState(() => screenHeight * 0.7);
@@ -54,10 +57,11 @@ export function RequestDetailsScreen({ title, items, budget, buyer, onBack, cars
         <Heading variant="displayXl">{title}</Heading>
         <View>{items.map(item => <View key={item.label} style={{ flexDirection: 'row', gap: spacing.base, paddingVertical: spacing.md, borderBottomWidth: 1, borderColor: colors.hairline }}><Text variant="titleSm" style={{ color: colors.muted, flex: 1 }}>{item.label}</Text><Text style={{ color: colors.ink, flex: 1, textAlign: 'right' }}>{item.value}</Text></View>)}</View>
         <View style={{ gap: spacing.xs, backgroundColor: colors.surfaceSoft, padding: spacing.base, borderRadius: radii.sm }}><Text style={{ color: colors.muted }}>Maximum budget</Text><Text variant="displayMd" style={{ color: colors.ink }}>{budget}</Text></View>
-        <View style={{ marginTop: spacing.lg, gap: spacing.md }}><Text variant="titleMd" style={{ color: colors.ink }}>Requested by</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm }}><Image source={require('../../../assets/images/mock-avatar.webp')} accessible={false} contentFit="cover" style={{ width: 48, height: 48, borderRadius: radii.full, backgroundColor: colors.surfaceSoft }} /><View style={{ flex: 1 }}><Text variant="titleMd" style={{ color: colors.ink }}>{buyer?.name ?? 'Buyer'}</Text><Text>{buyer?.address ?? 'Address unavailable'}</Text></View></View></View>
+        {canSendOffer ? <View style={{ marginTop: spacing.lg, gap: spacing.md }}><Text variant="titleMd" style={{ color: colors.ink }}>Requested by</Text><View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm }}><Image source={require('../../../assets/images/mock-avatar.webp')} accessible={false} contentFit="cover" style={{ width: 48, height: 48, borderRadius: radii.full, backgroundColor: colors.surfaceSoft }} /><View style={{ flex: 1 }}><Text variant="titleMd" style={{ color: colors.ink }}>{buyer?.name ?? 'Buyer'}</Text><Text>{buyer?.address ?? 'Address unavailable'}</Text></View></View></View> : null}
+        {buyerOffers ? <View style={{ gap: spacing.base, marginTop: spacing.lg }}><Heading variant="displayXl" style={{ textAlign: 'center', fontWeight: '700', marginVertical: spacing.md }}>Offers</Heading>{buyerOffers.length ? buyerOffers.map(offer => <BuyerOfferCard key={offer.id} offer={offer} buyerBudget={buyerBudget} photos={photosForBuyerOffer(offer.id)} />) : <Text style={{ color: colors.muted }}>No offers received yet.</Text>}</View> : null}
       </> : <Heading variant="displayMd">Request not found</Heading>}
     </ScrollView>
-    {title && items ? <View style={{ width: '100%', maxWidth: 488, alignSelf: 'center', paddingHorizontal: spacing.lg, paddingTop: spacing.base, paddingBottom: Math.max(insets.bottom, spacing.base) }}><Button onPress={() => { resizeSheet(screenHeight * 0.7); setOfferOpen(true); }}>Send offer</Button></View> : null}
+    {title && items && canSendOffer ? <View style={{ width: '100%', maxWidth: 488, alignSelf: 'center', paddingHorizontal: spacing.lg, paddingTop: spacing.base, paddingBottom: Math.max(insets.bottom, spacing.base) }}><Button onPress={() => { resizeSheet(screenHeight * 0.7); setOfferOpen(true); }}>Send offer</Button></View> : null}
     <Modal visible={offerOpen} transparent statusBarTranslucent navigationBarTranslucent animationType="fade" onRequestClose={closeOffer} accessibilityViewIsModal>
       <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.5)' }}><Pressable accessibilityRole="button" accessibilityLabel="Close offer options" onPress={closeOffer} style={{ flex: 1 }} />
         <View style={{ height: Math.min(maxHeight, Math.max(minHeight, sheetHeight)), backgroundColor: colors.canvas, borderTopLeftRadius: radii.lg, borderTopRightRadius: radii.lg, paddingHorizontal: spacing.lg, paddingBottom: Math.max(insets.bottom, spacing.lg) }}>

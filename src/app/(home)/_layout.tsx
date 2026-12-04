@@ -1,7 +1,8 @@
 import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 import Svg, { Path, Circle } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDemoSession } from '@/features/auth/session';
 import { theme } from '@/constants/theme';
 const { colors, elevation, radii, spacing, typography } = theme;
 
@@ -18,6 +19,8 @@ function TabIcon({ name, color }: { name: TabIconName; color: string }) {
 
 export default function HomeLayout() {
   const insets = useSafeAreaInsets();
+  const { session } = useDemoSession();
+  const isBuyer = session.role === 'buyer';
   return <Tabs screenOptions={{
     headerShown: false,
     tabBarActiveTintColor: colors.primary,
@@ -27,8 +30,9 @@ export default function HomeLayout() {
     tabBarItemStyle: { minHeight: 48 },
   }}>
     <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: ({ focused }) => <TabIcon name="home" color={focused ? colors.primary : colors.muted} /> }} />
-    <Tabs.Screen name="offers" options={{ title: 'Offers', tabBarIcon: ({ focused }) => <TabIcon name="offers" color={focused ? colors.primary : colors.muted} /> }} />
-    <Tabs.Screen name="inventory" options={{ title: 'Inventory', tabBarIcon: ({ focused }) => <TabIcon name="inventory" color={focused ? colors.primary : colors.muted} /> }} />
+    <Tabs.Screen name="offers" options={{ href: isBuyer ? null : undefined, title: 'Offers', tabBarIcon: ({ focused }) => <TabIcon name="offers" color={focused ? colors.primary : colors.muted} /> }} />
+    <Tabs.Screen name="inventory" options={{ href: isBuyer ? null : undefined, title: 'Inventory', tabBarIcon: ({ focused }) => <TabIcon name="inventory" color={focused ? colors.primary : colors.muted} /> }} />
+    <Tabs.Screen name="request-car" options={{ href: isBuyer ? undefined : null, title: 'Request car', tabBarIcon: () => <View pointerEvents="none" style={{ width: 56, height: 56, borderRadius: radii.full, backgroundColor: colors.primary, borderWidth: 2, borderColor: colors.canvas, alignItems: 'center', justifyContent: 'center', transform: [{ translateY: -16 }] }}><Svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke={colors.onPrimary} strokeWidth={2} strokeLinecap="round" accessible={false}><Path d="M12 5v14M5 12h14" /></Svg></View> }} />
     <Tabs.Screen name="account" options={{ title: 'Account', tabBarIcon: ({ focused }) => <TabIcon name="account" color={focused ? colors.primary : colors.muted} /> }} />
     <Tabs.Screen name="buyer" options={{ href: null }} />
     <Tabs.Screen name="seller" options={{ href: null }} />

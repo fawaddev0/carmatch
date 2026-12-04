@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { View, type TextInputInstance } from 'react-native';
 import { Button } from '@/components/ui/button';
-import { StepIndicator } from '@/components/ui/feedback';
 import { FormField, Input } from '@/components/ui/input';
 import { Stack } from '@/components/ui/layout';
 import { FormScreen } from '@/components/ui/screen';
@@ -46,14 +45,14 @@ export default function ContactDetailsScreen() {
   }
 
   return <FormScreen><Stack space="xl" style={{ width: '100%', maxWidth: 440, alignSelf: 'center' }}>
-    <Button variant="tertiary" onPress={() => { setContactDraft(draft); router.replace('/onboarding/role'); }} accessibilityLabel="Back to role selection">Back</Button>
-    <Stack space="sm"><StepIndicator step={2} total={2} /><Heading>Add your contact details</Heading><Text>Share a way to reach you about your car request or offer.</Text></Stack>
+    <Stack space="sm"><Heading variant="displayXl">Add your contact details</Heading><Text>Share a way to reach you about your car request or offer.</Text></Stack>
     <Stack space="lg"><Stack horizontal space="sm" style={{ alignItems: 'flex-start' }}><View style={{ width: 96 }}><FormField label="Code"><Input value="+92" editable={false} accessibilityLabel="Country code, plus 92" /></FormField></View><View style={{ flex: 1 }}><FormField label="Phone number" error={errors.phone}><Input ref={phoneRef} value={draft.phone} onChangeText={phone => update({ ...draft, phone })} onBlur={validate} accessibilityLabel="Phone number" accessibilityHint={errors.phone} invalid={Boolean(errors.phone)} placeholder="300 1234567" keyboardType="phone-pad" autoComplete="tel-national" returnKeyType="next" /></FormField></View></Stack>
       <FormField label="Province" error={errors.province}><Select label="Province" value={draft.province ?? ''} onChange={value => update({ ...draft, province: value, city: '', otherCity: '' })} placeholder="Select province" invalid={Boolean(errors.province)} options={provinces.map(item => ({ label: item, value: item }))} /></FormField>
       <FormField label="City" error={errors.city}><Select label="City" value={draft.city ?? ''} onChange={value => update({ ...draft, city: value, otherCity: '' })} disabled={!province} invalid={Boolean(errors.city)} placeholder={province ? 'Select city' : 'Select a province first'} options={province ? [...citiesByProvince[province as Province], 'Other'].map(item => ({ label: item, value: item })) : []} /></FormField>
       {draft.city === 'Other' ? <FormField label="City name"><Input accessibilityLabel="City name" value={draft.otherCity ?? ''} onChangeText={otherCity => update({ ...draft, otherCity })} onBlur={validate} placeholder="Enter your city" /></FormField> : null}
       <FormField label="Address" error={errors.address}><Input ref={addressRef} value={draft.address} onChangeText={address => update({ ...draft, address })} onBlur={validate} accessibilityLabel="Address" accessibilityHint={errors.address} invalid={Boolean(errors.address)} placeholder="Street address" autoComplete="street-address" returnKeyType="done" onSubmitEditing={finish} /></FormField>
-    </Stack><Button onPress={finish} accessibilityLabel="Finish onboarding">Finish setup</Button>
+    </Stack><Stack space="sm"><Button onPress={finish} accessibilityLabel="Finish onboarding">Finish setup</Button>
+    <Button variant="subtle" onPress={() => { setContactDraft(draft); router.replace('/onboarding/role'); }} accessibilityLabel="Back to role selection">Back</Button></Stack>
     <Button variant="secondary" onPress={() => { completeOnboarding({ phone: '+923001234567', province: 'Sindh', city: 'Karachi', address: '123 Example Street' }); router.replace('/'); }}>Continue with mock data</Button>
   </Stack></FormScreen>;
 }

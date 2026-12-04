@@ -56,7 +56,7 @@ export default function AccountScreen() {
         </View></View>
         {photoError ? <Text accessibilityRole="alert" style={{ color: colors.primaryErrorText }}>{photoError}</Text> : null}
         {fields.map(({ key, label }) => <AccountInput key={key} label={label} value={values[key]} onChangeText={value => { setValues(current => ({ ...current, [key]: value })); setPillVisible(true); }} email={key === 'email'} />)}
-        <Button variant="secondary" onPress={resetDemoSession}>Log out</Button>
+        <Button variant="secondary" leading={<View pointerEvents="none" style={{ position: 'absolute', left: spacing.lg }}><Icon name="logout" /></View>} onPress={resetDemoSession}>Log out</Button>
       </ScrollView>
       <Animated.View pointerEvents={pillVisible && changed ? 'auto' : 'none'} accessibilityElementsHidden={!pillVisible || !changed} importantForAccessibility={pillVisible && changed ? 'auto' : 'no-hide-descendants'} style={{ opacity: pillAnimation, transform: [{ translateY: pillAnimation.interpolate({ inputRange: [0, 1], outputRange: [32, 0] }) }], position: 'absolute', bottom: spacing.base, alignSelf: 'center', flexDirection: 'row', gap: spacing.xs, padding: spacing.xs, borderRadius: radii.full, backgroundColor: colors.canvas, boxShadow: '0px 0px 12px rgba(0, 0, 0, 0.12)' }}><IconButton size={40} accessibilityLabel="Close changes" onPress={() => setPillVisible(false)}><Icon name="close" /></IconButton><IconButton size={40} variant="primary" accessibilityLabel="Save changes" onPress={() => {}}><Icon name="check" color={colors.onPrimary} /></IconButton></Animated.View>
     </KeyboardAvoidingView>

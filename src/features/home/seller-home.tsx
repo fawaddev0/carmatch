@@ -12,6 +12,7 @@ import { Heading, Text } from '@/components/ui/text';
 import { colors, elevation, metrics, radii, spacing } from '@/constants/design-tokens';
 import { useDemoSession } from '@/features/auth/session';
 import { filterBuyerRequests } from '@/features/requests/mock-data';
+import { useRequests } from '@/features/requests/request-context';
 import { RequestList } from '@/features/requests/request-list';
 
 const brandIcons: Record<string, number> = {
@@ -54,6 +55,7 @@ function BrandGrid() {
 export default function SellerHomeScreen() {
   const [query, setQuery] = useState('');
   const { session } = useDemoSession();
+  const { requests } = useRequests();
   const name = session.identity?.fullName?.trim() || 'seller';
   return <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.canvas }}>
     <ScrollView keyboardShouldPersistTaps="handled">
@@ -69,7 +71,7 @@ export default function SellerHomeScreen() {
       <Stack space="lg" style={{ width: '100%', maxWidth: 488, alignSelf: 'center', paddingHorizontal: spacing.lg }}>
         <BrandGrid />
         <Heading variant="displayMd" style={{ marginTop: spacing.lg }}>Buyer requests</Heading>
-        <RequestList seller requests={filterBuyerRequests(query)} emptyMessage="No buyer requests match your search." onViewOffer={request => router.push({ pathname: '/request-details/[id]', params: { id: request.id } })} />
+        <RequestList seller requests={filterBuyerRequests(query, requests)} emptyMessage="No buyer requests match your search." onViewOffer={request => router.push({ pathname: '/request-details/[id]', params: { id: request.id } })} />
       </Stack>
     </ScrollView>
   </SafeAreaView>;
